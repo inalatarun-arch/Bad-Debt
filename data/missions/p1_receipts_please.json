@@ -1,0 +1,445 @@
+{
+ "id": "p1_receipts_please",
+ "title": "Receipts, Please",
+ "district": "Shiomi Docks",
+ "objective": "Talk to Fumiko (she's pretending she isn't waiting for you).",
+ "intro": "intro",
+ "fight_win_node": "sasaki_after_fight",
+ "npcs": {
+  "fumiko": "fumiko_1",
+  "kenta": "kenta_1",
+  "sasaki": "sasaki_1",
+  "interest": "cat_save"
+ },
+ "speakers": {
+  "narrator": {
+   "name": "Narrator",
+   "color": "#9fb4c0"
+  },
+  "jun": {
+   "name": "Jun",
+   "color": "#b9b5e0"
+  },
+  "fumiko": {
+   "name": "Fumiko",
+   "color": "#e0925a"
+  },
+  "kenta": {
+   "name": "Kenta",
+   "color": "#7fd0a0"
+  },
+  "sasaki": {
+   "name": "Old Sasaki",
+   "color": "#e0c15a"
+  },
+  "interest": {
+   "name": "Interest",
+   "color": "#c8c8d0"
+  }
+ },
+ "nodes": {
+  "intro": {
+   "speaker": "narrator",
+   "text": "Kuroshima. March 1995. The bubble has burst and the rain hasn't noticed. Jun Okabe owes ¥48,000,000, owns one umbrella, and has exactly one skill the city still values: he can add."
+  },
+  "fumiko_1": {
+   "speaker": "fumiko",
+   "text": "Okabe. Tuesday. Rent. Do you know what those three words have in common? They're all things you are fucking late for.",
+   "choices": [
+    {
+     "text": "\"I have a receipt for last month. It says Tuesday.\"",
+     "next": "fumiko_a"
+    },
+    {
+     "text": "\"I'll have it after the Sasaki job. With interest.\"",
+     "next": "fumiko_b"
+    },
+    {
+     "text": "\"Yes, ma'am. I'm so sorry, ma'am.\"",
+     "next": "fumiko_c",
+     "effects": [
+      {
+       "set_flag": "jun_cant_refuse"
+      }
+     ]
+    }
+   ]
+  },
+  "fumiko_a": {
+   "speaker": "fumiko",
+   "text": "Eat the receipt. It's the only thing in this building that's fully paid.",
+   "next": "fumiko_job"
+  },
+  "fumiko_b": {
+   "speaker": "fumiko",
+   "text": "With interest. Listen to him. Forty years I've fed men who say 'with interest' and the only thing that ever grew was my heartburn.",
+   "next": "fumiko_job"
+  },
+  "fumiko_c": {
+   "speaker": "fumiko",
+   "text": "Don't 'ma'am' me, you spineless little abacus. A man who can't say no shouldn't be sent to collect. And yet, here we are.",
+   "next": "fumiko_job"
+  },
+  "fumiko_job": {
+   "speaker": "fumiko",
+   "text": "Kurogane called. Old Sasaki at the fish market owes ¥180,000. He'll try to pay you in lobsters. Do not bring me lobsters.",
+   "next": "fumiko_job2"
+  },
+  "fumiko_job2": {
+   "speaker": "jun",
+   "text": "Lobsters aren't legal tender.",
+   "next": "fumiko_job3"
+  },
+  "fumiko_job3": {
+   "speaker": "fumiko",
+   "text": "Neither are you, and yet here we both are. East end of the quay. Take the umbrella. Half that market wants to hit someone, and you have the face for it.",
+   "effects": [
+    {
+     "set_flag": "got_job"
+    },
+    {
+     "objective": "Collect ¥180,000 from Old Sasaki at the fish market (east end of the quay)."
+    },
+    {
+     "npc_dialogue": {
+      "npc": "fumiko",
+      "node": "fumiko_wait"
+     }
+    }
+   ]
+  },
+  "fumiko_wait": {
+   "speaker": "fumiko",
+   "text": "Why are you still here? The debt won't collect itself. Believe me, I've asked."
+  },
+  "kenta_1": {
+   "speaker": "kenta",
+   "text": "Boss! Boss boss boss. I wrote down everything you taught me.",
+   "next": "kenta_2"
+  },
+  "kenta_2": {
+   "speaker": "jun",
+   "text": "Let me see.",
+   "next": "kenta_3"
+  },
+  "kenta_3": {
+   "speaker": "kenta",
+   "text": "It's mostly your lunch orders. Also you said never trust a man who pays in cash, and I've thought about it for two days and I don't think that's right. Can I come with you?",
+   "choices": [
+    {
+     "text": "\"Stay with the van. Touch nothing.\"",
+     "next": "kenta_stay"
+    },
+    {
+     "text": "\"Fine. Walk two metres behind me and say nothing.\"",
+     "next": "kenta_follow"
+    }
+   ]
+  },
+  "kenta_stay": {
+   "speaker": "kenta",
+   "text": "Touching nothing! Guarding the van! Boss, you're a shit role model and I love you.",
+   "effects": [
+    {
+     "set_flag": "kenta_met"
+    },
+    {
+     "npc_dialogue": {
+      "npc": "kenta",
+      "node": "kenta_idle"
+     }
+    }
+   ]
+  },
+  "kenta_follow": {
+   "speaker": "kenta",
+   "text": "I'll be so quiet you'll think I died. Which, to be clear, I would survive.",
+   "effects": [
+    {
+     "set_flag": "kenta_met"
+    },
+    {
+     "set_flag": "kenta_wants_in"
+    },
+    {
+     "npc_dialogue": {
+      "npc": "kenta",
+      "node": "kenta_idle"
+     }
+    }
+   ]
+  },
+  "kenta_idle": {
+   "speaker": "kenta",
+   "text": "Guarding the van. It's extremely guardable."
+  },
+  "cat_save": {
+   "speaker": "interest",
+   "text": "Interest is asleep on the ledger. One eye opens, judges you, and closes again. Progress saved.",
+   "effects": [
+    {
+     "save": true
+    }
+   ]
+  },
+  "sasaki_1": {
+   "speaker": "sasaki",
+   "text": "Ah! The man from Kurogane! Come in out of the rain. Though frankly your suit looks like it's been out in it since 1989.",
+   "next": "sasaki_2"
+  },
+  "sasaki_2": {
+   "speaker": "jun",
+   "text": "Mr. Sasaki. You are ¥180,000 behind on a ¥2,000,000 facility.",
+   "next": "sasaki_3"
+  },
+  "sasaki_3": {
+   "speaker": "sasaki",
+   "text": "Money? Money is a rumour. I have lobsters.",
+   "next": "sasaki_4"
+  },
+  "sasaki_4": {
+   "speaker": "sasaki",
+   "text": "Forty of them. Live. Premium. Each one has a name, a personality and a mortgage.",
+   "next": "sasaki_choice1"
+  },
+  "sasaki_choice1": {
+   "speaker": "jun",
+   "text": "(Notebook open. Choose your approach.)",
+   "choices": [
+    {
+     "text": "\"Lobsters aren't legal tender, Mr. Sasaki. At best they're a liability with claws.\"",
+     "next": "sasaki_r2"
+    },
+    {
+     "text": "\"What's the going price for a lobster?\"",
+     "next": "sasaki_price"
+    },
+    {
+     "text": "\"Mr. Sasaki, I'd hate for my umbrella to have to open indoors.\"",
+     "next": "sasaki_threat"
+    }
+   ]
+  },
+  "sasaki_price": {
+   "speaker": "sasaki",
+   "text": "Four thousand five hundred each! Imported! Ethical! Hand-massaged!",
+   "next": "sasaki_price2"
+  },
+  "sasaki_price2": {
+   "speaker": "jun",
+   "text": "The Tsukiji sheet in my notebook says eight hundred.",
+   "next": "sasaki_r2",
+   "effects": [
+    {
+     "set_flag": "knows_price"
+    }
+   ]
+  },
+  "sasaki_r2": {
+   "speaker": "sasaki",
+   "text": "Forty lobsters, one hundred and eighty thousand. A fair rate. I'm practically donating them to Kurogane.",
+   "next": "sasaki_choice2"
+  },
+  "sasaki_choice2": {
+   "speaker": "jun",
+   "text": "(Your move.)",
+   "choices": [
+    {
+     "text": "\"Forty at ¥800 is ¥32,000. You're trying to rob me with seafood.\"",
+     "next": "sasaki_win",
+     "requires": "knows_price"
+    },
+    {
+     "text": "\"Fine. Lobsters. I'll write a receipt.\"",
+     "next": "sasaki_lobster"
+    },
+    {
+     "text": "\"Cash. Today. Or the umbrella opens.\"",
+     "next": "sasaki_threat"
+    }
+   ]
+  },
+  "sasaki_win": {
+   "speaker": "sasaki",
+   "text": "...Ha! He counts like a bank! Fine, you bastard. ¥120,000 cash and twenty lobsters, because I respect a man who can multiply.",
+   "next": "sasaki_receipt",
+   "effects": [
+    {
+     "set_flag": "p1_cash"
+    },
+    {
+     "debt": -60000
+    },
+    {
+     "face": {
+      "kurogane": 1
+     }
+    },
+    {
+     "ledger": "Debit: one fishmonger's pride. Credit: ¥120,000 and twenty lobsters (Jun's cut ¥60,000)."
+    },
+    {
+     "npc_dialogue": {
+      "npc": "fumiko",
+      "node": "fumiko_done_cash"
+     }
+    }
+   ]
+  },
+  "sasaki_lobster": {
+   "speaker": "sasaki",
+   "text": "A receipt. For lobsters. You're a sick man, Okabe. Forty of the bastards, there you go.",
+   "next": "sasaki_receipt",
+   "effects": [
+    {
+     "set_flag": "p1_lobster"
+    },
+    {
+     "debt": -30000
+    },
+    {
+     "ledger": "Debit: forty live lobsters. Credit: ¥30,000 against the loan. Kurogane will want an explanation."
+    },
+    {
+     "npc_dialogue": {
+      "npc": "fumiko",
+      "node": "fumiko_done_lobster"
+     }
+    }
+   ]
+  },
+  "sasaki_threat": {
+   "speaker": "sasaki",
+   "text": "...Boys! The man from Kurogane would like to open an umbrella!",
+   "effects": [
+    {
+     "start_fight": true
+    },
+    {
+     "objective": "Defeat Sasaki's nephews. Swing the umbrella with the HIT button (or Space)."
+    },
+    {
+     "npc_dialogue": {
+      "npc": "sasaki",
+      "node": ""
+     }
+    }
+   ]
+  },
+  "sasaki_after_fight": {
+   "speaker": "sasaki",
+   "text": "...Take the money. Take the lobsters. Take the whole fucking tank. Just stop hitting my nephews with an umbrella.",
+   "next": "sasaki_receipt",
+   "effects": [
+    {
+     "set_flag": "p1_fight"
+    },
+    {
+     "debt": -90000
+    },
+    {
+     "face": {
+      "kurogane": 1
+     }
+    },
+    {
+     "ledger": "Debit: two nephews and some dental work. Credit: ¥180,000 collected (Jun's cut ¥90,000)."
+    },
+    {
+     "npc_dialogue": {
+      "npc": "fumiko",
+      "node": "fumiko_done_fight"
+     }
+    }
+   ]
+  },
+  "sasaki_receipt": {
+   "speaker": "jun",
+   "text": "I've written you a receipt for the lobsters. Keep it for tax purposes. And wash your fucking hands.",
+   "effects": [
+    {
+     "receipt": {
+      "title": "RECEIPT  No. 0001",
+      "lines": [
+       "Received of: Sasaki Fish Co.",
+       "Re: arrears on facility 0447",
+       "Item: live lobsters (see ledger)",
+       "Signed: J. Okabe, Kurogane Finance"
+      ],
+      "footer": "Keep for tax purposes."
+     }
+    },
+    {
+     "start_clock": true
+    },
+    {
+     "objective": "Take it back to Fumiko."
+    },
+    {
+     "npc_dialogue": {
+      "npc": "sasaki",
+      "node": "sasaki_done"
+     }
+    }
+   ]
+  },
+  "sasaki_done": {
+   "speaker": "sasaki",
+   "text": "We're square. Go away. Take your umbrella and your arithmetic."
+  },
+  "fumiko_done_cash": {
+   "speaker": "fumiko",
+   "text": "Cash. Actual, paper, smells-of-fish cash. Okabe, are you ill?",
+   "next": "fumiko_done_cash2"
+  },
+  "fumiko_done_cash2": {
+   "speaker": "jun",
+   "text": "Rent.",
+   "next": "fumiko_done_cash3"
+  },
+  "fumiko_done_cash3": {
+   "speaker": "fumiko",
+   "text": "...Sit down. Eat. And get your wet arse off my good stool.",
+   "next": "p1_end"
+  },
+  "fumiko_done_lobster": {
+   "speaker": "fumiko",
+   "text": "I said no lobsters.",
+   "next": "fumiko_done_lobster2"
+  },
+  "fumiko_done_lobster2": {
+   "speaker": "jun",
+   "text": "I have a receipt.",
+   "next": "fumiko_done_lobster3"
+  },
+  "fumiko_done_lobster3": {
+   "speaker": "fumiko",
+   "text": "Of course you do. Put them in the sink. If one of them is called Hiroshi, I'm not eating him.",
+   "next": "p1_end"
+  },
+  "fumiko_done_fight": {
+   "speaker": "fumiko",
+   "text": "Half the market just came by to ask if you're deranged. I said yes. Sit down, you're dripping on my floor. And bleeding on it, which is extra.",
+   "next": "p1_end"
+  },
+  "p1_end": {
+   "speaker": "narrator",
+   "text": "Outside, the rain finally stops. The debt doesn't.",
+   "effects": [
+    {
+     "weather": "sun"
+    },
+    {
+     "complete_mission": {
+      "title": "Receipts, Please",
+      "lines": [
+       "Debt clock started: +10% every ten days.",
+       "Watch the puddles dry. The Sun button above does it any time."
+      ],
+      "next": "Next: P2, The Man in Stall Three (Hanabi-cho). Not built yet."
+     }
+    }
+   ]
+  }
+ }
+}
