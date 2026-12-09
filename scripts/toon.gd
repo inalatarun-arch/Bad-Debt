@@ -2,6 +2,8 @@ extends RefCounted
 ## Cel-shaded material factory + wetness registry + small mesh helpers.
 ## Every material made here darkens and gets shinier when apply_wetness() is called.
 
+const AM = preload("res://scripts/art/anime_materials.gd")
+static var use_anime := true      # true = three-band shader with screen-space ink outlines
 static var _cache := {}
 static var _wet_list: Array = []   # entries: [material, base_color]
 static var _outline: StandardMaterial3D = null
@@ -19,10 +21,16 @@ static func _outline_mat() -> StandardMaterial3D:
 	return _outline
 
 
-static func make(color: Color, emission: float = 0.0, outline: bool = true, wettable: bool = true) -> StandardMaterial3D:
-	var key := "%s|%s|%s|%s" % [color.to_html(), emission, outline, wettable]
+static func make(color: Color, emission: float = 0.0, outline: bool = true, wettable: bool = true, kind: String = "default") -> Material:
+	var key := "%s|%s|%s|%s|%s" % [color.to_html(), emission, outline, wettable, kind]
 	if _cache.has(key):
 		return _cache[key]
+	if use_anime:
+		var am: ShaderMaterial = AM.toon(color, emission, wettable, kind)
+		if outline:
+			am.next_pass = AM.outline(1.5, 1.0, true)
+		_cache[key] = am
+		return am
 	var m := StandardMaterial3D.new()
 	m.albedo_color = color
 	m.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
@@ -42,6 +50,7 @@ static func make(color: Color, emission: float = 0.0, outline: bool = true, wett
 
 
 static func apply_wetness(w: float) -> void:
+	AM.apply_wetness(w)
 	for e in _wet_list:
 		var m: StandardMaterial3D = e[0]
 		var base: Color = e[1]

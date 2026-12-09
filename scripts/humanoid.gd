@@ -18,10 +18,10 @@ static func build(o: Dictionary) -> Dictionary:
 	var cloth: Color = o.get("cloth", Color("#76729a"))
 	var pants: Color = o.get("pants", cloth.darkened(0.15))
 	var hair: Color = o.get("hair", Color("#16131c"))
-	var m_skin := Toon.make(skin)
-	var m_cloth := Toon.make(cloth)
+	var m_skin := Toon.make(skin, 0.0, true, true, "skin")
+	var m_cloth := Toon.make(cloth, 0.0, true, true, "cloth")
 	var m_pants := Toon.make(pants)
-	var m_hair := Toon.make(hair)
+	var m_hair := Toon.make(hair, 0.0, true, true, "hair")
 	var m_dark := Toon.make(Color("#15131a"), 0.0, false)
 
 	var root := Node3D.new()

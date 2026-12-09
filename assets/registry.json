@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "note": "Slots for real models. A slot is filled when its file exists under assets/processed/. Status values: awaiting-file, imported, tested.",
+  "assets": [
+    {"id": "building_hero", "role": "Japanese city building (foreground)", "path": "res://assets/processed/building_japanese_city.glb",
+     "source": "https://mint.gg/free-3d-models/japanese-city-building", "license": "CC0-1.0", "attribution": "none", "tris": 19490, "status": "awaiting-file"},
+    {"id": "convenience_store", "role": "Convenience store (foreground)", "path": "res://assets/processed/convenience_store.glb",
+     "source": "https://mint.gg/free-3d-models/japanese-city-building", "license": "CC0-1.0 (stated for the page's main model; confirm on the model page)", "attribution": "none", "tris": 19652, "status": "awaiting-file"},
+    {"id": "vending_machine", "role": "Vending machine", "path": "res://assets/processed/vending_machine.glb",
+     "source": "https://mint.gg/free-3d-models/style/realistic/street-props", "license": "CC0-1.0", "attribution": "none", "tris": 19850, "status": "awaiting-file"},
+    {"id": "traffic_light", "role": "Three-lamp traffic light", "path": "res://assets/processed/traffic_light.glb",
+     "source": "https://mint.gg/free-3d-models/style/realistic/street-props", "license": "CC0-1.0", "attribution": "none", "tris": 19624, "status": "awaiting-file"},
+    {"id": "guardrail", "role": "Steel highway guardrail", "path": "res://assets/processed/guardrail.glb",
+     "source": "https://mint.gg/free-3d-models/style/realistic/street-props", "license": "CC0-1.0", "attribution": "none", "tris": 18564, "status": "awaiting-file"},
+    {"id": "street_lamp", "role": "Modern LED street light", "path": "res://assets/processed/street_lamp.glb",
+     "source": "https://mint.gg/free-3d-models/style/realistic/street-props", "license": "CC0-1.0", "attribution": "none", "tris": 19498, "status": "awaiting-file"},
+    {"id": "car_hero", "role": "Parked car", "path": "res://assets/processed/car_hero.glb",
+     "source": "https://mint.gg/free-3d-models/style/realistic/vehicles", "license": "CC0-1.0", "attribution": "none", "tris": 19088, "status": "awaiting-file", "note": "Mint lists a 1970s Japanese Coupe. Preview before choosing; era is not 1995."},
+    {"id": "player_character", "role": "Protagonist (VRM converted to GLB)", "path": "res://assets/processed/player_character.glb",
+     "source": "https://broadside2037.com/free-3d-anime-characters", "license": "CC0 (the 48 listed free characters only)", "attribution": "none", "status": "awaiting-file", "note": "Character not chosen yet. Needs a preview and a pick."}
+  ]
+}

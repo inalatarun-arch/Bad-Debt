@@ -14,6 +14,14 @@ const MISSION_PATH := "res://data/missions/p1_receipts_please.json"
 
 
 func _ready() -> void:
+	var want_slice: bool = "--slice" in OS.get_cmdline_user_args()
+	if OS.has_feature("web"):
+		var q = JavaScriptBridge.eval("new URLSearchParams(location.search).get('slice')")
+		if q != null:
+			want_slice = true
+	if want_slice:
+		get_tree().change_scene_to_file.call_deferred("res://scenes/slice_night_street.tscn")
+		return
 	var weather = WeatherScript.new()
 	weather.name = "Weather"
 	add_child(weather)
