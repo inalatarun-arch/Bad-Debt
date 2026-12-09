@@ -17,6 +17,8 @@
     {"id": "car_hero", "role": "Parked car", "path": "res://assets/processed/car_hero.glb",
      "source": "https://mint.gg/free-3d-models/style/realistic/vehicles", "license": "CC0-1.0", "attribution": "none", "tris": 19088, "status": "awaiting-file", "note": "Mint lists a 1970s Japanese Coupe. Preview before choosing; era is not 1995."},
     {"id": "player_character", "role": "Protagonist (VRM converted to GLB)", "path": "res://assets/processed/player_character.glb",
-     "source": "https://broadside2037.com/free-3d-anime-characters", "license": "CC0 (the 48 listed free characters only)", "attribution": "none", "status": "awaiting-file", "note": "Character not chosen yet. Needs a preview and a pick."}
+     "source": "https://broadside2037.com/free-3d-anime-characters", "license": "CC0 (the 48 listed free characters only)", "attribution": "none", "status": "awaiting-file", "note": "Character not chosen yet. Needs a preview and a pick."},
+    {"id": "jun_test_glb", "role": "Protagonist test model (rigid parts, no skeleton). Loaded by scripts/art/jun_model.gd", "path": "res://assets/raw/jun_okabe/jun_okabe_character.glb",
+     "source": "uploaded by the project owner 2026-12-09", "license": "project-owned", "attribution": "none", "tris": 12550, "status": "tested", "note": "Stand-in until a skinned Jun exists. See assets/raw/jun_okabe/SOURCE.txt."}
   ]
 }

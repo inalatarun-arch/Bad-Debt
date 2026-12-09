@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 const Toon = preload("res://scripts/toon.gd")
 const Humanoid = preload("res://scripts/humanoid.gd")
+const JunModel = preload("res://scripts/art/jun_model.gd")
 
 signal died
 
@@ -37,10 +38,12 @@ func _ready() -> void:
 	cs.position = Vector3(0, 0.9, 0)
 	add_child(cs)
 
-	_rig = Humanoid.build({
-		"cloth": Color("#76729a"), "pants": Color("#5d597f"), "skin": Color("#d9a888"),
-		"hair": Color("#16131c"), "glasses": true, "tie": true, "height": 0.92,
-	})
+	_rig = JunModel.build()
+	if _rig.is_empty():
+		_rig = Humanoid.build({
+			"cloth": Color("#76729a"), "pants": Color("#5d597f"), "skin": Color("#d9a888"),
+			"hair": Color("#16131c"), "glasses": true, "tie": true, "height": 0.92,
+		})
 	add_child(_rig["root"])
 	_build_props()
 
@@ -73,8 +76,42 @@ func _build_props() -> void:
 	canopy.position = Vector3(0, 1.62, 0)
 	_umbrella.add_child(canopy)
 	arm_r.rotation.x = 0.25
+	if _rig.get("model", false):
+		_carry_model_props()
+		return
 	# Briefcase
 	Toon.add_box(arm_l, Vector3(0.12, 0.34, 0.5), Vector3(0, -0.88, 0), Toon.make(Color("#8a5a34")))
+
+
+## The model's briefcase stands on the ground beside him and its umbrella is folded.
+## In play he carries the briefcase in his left hand and swings the open umbrella, so move
+## the briefcase into the hand and hide the folded umbrella.
+func _carry_model_props() -> void:
+	var arm_l: Node3D = _rig["arm_l"]
+	var props: Dictionary = _rig["props"]
+	var box := AABB()
+	var first := true
+	for n in props:
+		if String(n).begins_with("briefcase"):
+			var mi: MeshInstance3D = props[n]
+			var a: AABB = mi.transform * mi.mesh.get_aabb()
+			box = a if first else box.merge(a)
+			first = false
+	var centre := box.get_center()
+	var top := box.end.y
+	# Hand bottom is about 0.62 m below the shoulder pivot; hang the handle there, case turned
+	# 90 degrees so its long side runs front to back.
+	var hold := Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(-0.05, -0.62 - (top - centre.y), 0.0)) \
+		* Transform3D(Basis.IDENTITY, -centre)
+	for n in props:
+		var mi: MeshInstance3D = props[n]
+		if String(n).begins_with("umbrella"):
+			mi.visible = false
+		elif String(n).begins_with("briefcase"):
+			var t := mi.transform
+			mi.get_parent().remove_child(mi)
+			arm_l.add_child(mi)
+			mi.transform = hold * t
 
 
 func add_look(rel: Vector2) -> void:

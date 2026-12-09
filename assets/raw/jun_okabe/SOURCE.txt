@@ -1,0 +1,5 @@
+jun_okabe_character.glb
+Source: uploaded by the project owner on 2026-12-09 as the first test model for Jun Okabe.
+Generator recorded in the file: trimesh (procedural primitives). Licence: project-owned.
+Notes: Z-up, 1.84 m tall, 78 separate rigid parts, no skin, no animations, no UVs, no normals,
+15 flat-colour materials. L_/R_ prefixes are the viewer's left/right (front view), not Jun's.
