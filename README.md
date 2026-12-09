@@ -48,3 +48,8 @@ Characters are box people, Interest is a box cat, portraits are coloured squares
 
 ## Export to phone
 Project > Export > add Android (needs the Android SDK + export templates) or iOS (needs a Mac + Xcode).
+
+## Play in the browser (GitHub Pages)
+The `docs/` folder holds a Web export (Godot 4.4.1, Compatibility renderer, no threads).
+Repo Settings -> Pages -> Deploy from a branch -> `main` / `/docs`.
+Re-export: `godot --headless --export-release Web docs/index.html` (needs the 4.4.1 web export templates).
